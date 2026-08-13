@@ -15,5 +15,13 @@ services:
       timeout: 5s
       retries: 10
 
+  mock-provider:
+    build: .
+    command: npm run start:mock
+    environment:
+      MOCK_PROVIDER_PORT: 3001
+    ports:
+      - '3001:3001'
+
 volumes:
   pgdata:
