@@ -2,7 +2,6 @@ import { Body, Controller, HttpStatus, Post, Res } from '@nestjs/common';
 import type { Response } from 'express';
 import { randomUUID } from 'node:crypto';
 
-const INSUFFICIENT_FUNDS_THRESHOLD = 5000;
 const STARTING_BALANCE = 10_000;
 
 interface ExecuteRequest {
@@ -16,7 +15,7 @@ interface ExecuteRequest {
 export class MockProviderController {
   @Post('execute')
   execute(@Body() body: ExecuteRequest, @Res() res: Response): void {
-    if (body.amount >= INSUFFICIENT_FUNDS_THRESHOLD) {
+    if (body.type === 'DEBIT' && body.amount > STARTING_BALANCE) {
       res.status(HttpStatus.UNPROCESSABLE_ENTITY).json({
         status: 'REJECTED',
         code: 'INSUFFICIENT_FUNDS',

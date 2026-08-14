@@ -10,7 +10,7 @@ async function bootstrap() {
   await app.listen(port);
 
   Logger.log(
-    `Mock provider escuchando en http://localhost:${port}/provider/v1/execute`,
+    `Mock provider listening on http://localhost:${port}/provider/v1/execute`,
     'MockProvider',
   );
 }
